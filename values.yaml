@@ -1,0 +1,53 @@
+appName: appname
+appReplicas: 1
+secretKey: ecr-secret
+appImage: 12345678.dkr.ecr.12345.amazonaws.com/1234
+appVersion: 0.0
+containerPort: 8080
+containerEnvVars:
+  - name: VAR_1
+    keyRef: configMapKeyRef
+    valueFrom:
+      name: configmap-name1
+      key: configmap-key1
+  - name: VAR_2
+    keyRef: configMapKeyRef
+    valueFrom:
+      name: configmap-name2
+      key: configmap-key2
+  - name: VAR_3
+    keyRef: configMapKeyRef
+    valueFrom:
+      name: configmap-name3
+      key: configmap-key3
+  - name: VAR_4
+    keyRef: secretKeyRef
+    valueFrom:
+      name: secret-name1
+      key: secret-key1
+
+
+serviceName: servicename
+servicePort: 8080
+serviceType: ClusterIP
+
+
+ingressName: ingressname
+ingressclassName: ingressclassName
+hostName: custom-app.com
+pathName: /
+pathType: Prefix
+
+
+configmapName: configmapname
+data:
+  DB_USER: dbuser
+  DB_NAME: dbname
+  DB_SERVER: dbserver
+
+
+
+
+
+
+
